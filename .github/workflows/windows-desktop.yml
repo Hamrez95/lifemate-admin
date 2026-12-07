@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NEXT_PUBLIC_SUPABASE_URL: https://bwdvmniywyyijjauipnh.supabase.co
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_6YpBDD0gAPcenbYGukOeWg_fZXxUb27
-  NEXT_PUBLIC_ADMIN_API_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-admin-api
+  NEXT_PUBLIC_SUPABASE_URL: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL || 'http://127.0.0.1:54321' }}
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_PUBLISHABLE_KEY || 'ci-placeholder-publishable-key' }}
+  NEXT_PUBLIC_ADMIN_API_URL: ${{ github.event_name == 'workflow_dispatch' && vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-admin-api', vars.SUPABASE_URL) || 'http://127.0.0.1:54321/functions/v1/lifemate-admin-api' }}
 
 jobs:
   build-windows-portable:
