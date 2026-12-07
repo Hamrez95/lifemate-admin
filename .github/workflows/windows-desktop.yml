@@ -28,9 +28,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  NEXT_PUBLIC_SUPABASE_URL: https://bwdvmniywyyijjauipnh.supabase.co
-  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_6YpBDD0gAPcenbYGukOeWg_fZXxUb27
-  NEXT_PUBLIC_ADMIN_API_URL: https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-admin-api
+  NEXT_PUBLIC_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+  NEXT_PUBLIC_ADMIN_API_URL: ${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-admin-api', vars.SUPABASE_URL) || '' }}
 
 jobs:
   build-windows-portable:
