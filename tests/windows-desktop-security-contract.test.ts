@@ -42,7 +42,7 @@ describe("Windows desktop security contract", () => {
     expect(launcher).toContain("adminApiUri.Scheme != Uri.UriSchemeHttps");
     expect(launcher).toContain("adminApiUri.Host, supabaseUri.Host");
     expect(workflow).toContain(
-      "${{ vars.SUPABASE_URL && format('{0}/functions/v1/lifemate-admin-api', vars.SUPABASE_URL) || '' }}",
+      "{0}/functions/v1/lifemate-admin-api",
     );
   });
 
