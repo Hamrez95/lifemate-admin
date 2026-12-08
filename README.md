@@ -4,6 +4,8 @@ LifeMate Command Center is the staff-facing web client for [LifeMate](https://gi
 
 **LifeMate is paused, not forgotten.** Command Center contains implemented admin surfaces and work in progress. This repository provides source and technical review material. No public admin account or verified production demo is offered.
 
+AI agents and new contributors should start with the [Command Center handoff](docs/project/AI_HANDOFF.md) before exploring this repository.
+
 ## What to explore
 
 - `app/` contains Next.js routes and layouts for authentication and administrative workflows, including users, commerce, operations and feature controls.
