@@ -2,6 +2,8 @@
 
 Use this file when a new AI model, engineer or reviewer enters the project.
 
+This is a navigation guide, not a live status source. The dated milestone and execution details below are a historical snapshot and may be stale. Before acting, verify current `main`, issues, pull requests, CI and connected service state. Never copy a status claim from this document into a public description without fresh evidence.
+
 ## Read first
 
 1. `AGENTS.md`
@@ -11,7 +13,7 @@ Use this file when a new AI model, engineer or reviewer enters the project.
 5. `docs/project/COMMAND_CENTER_BACKLOG.md`
 6. `docs/project/DESIGN_REFERENCE_INDEX.md`
 7. Master Issue #49 and the Issue currently being implemented
-8. Relevant Core files in `Hamrez95/LifeMate` whenever Admin API contracts/read models/migrations/permissions change
+8. Relevant Core files in `Hamrez95/LifeMate` whenever Admin API contracts/read models/migrations/permissions change. The Core repo's [`AI_HANDOFF.md`](https://github.com/Hamrez95/LifeMate/blob/main/AI_HANDOFF.md) is its agent entry point.
 
 Do not infer production state from merged code. Re-verify live Supabase before deployment or schema claims.
 
@@ -40,7 +42,7 @@ The browser does not directly query healthcare/admin tables and never contains p
 - `ADM-USR-005` stays blocked until `ADM-SEC-005` break-glass is implemented and accepted.
 - Break-glass requires purpose, target, explicit scope, TTL, approval, revoke/expiry and immutable audit.
 
-## Current execution position
+## Historical execution snapshot
 
 As of the 2026-08-16 milestone sync:
 
