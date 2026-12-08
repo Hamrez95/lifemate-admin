@@ -41,7 +41,9 @@ describe("Windows desktop security contract", () => {
     expect(launcher).toContain("supabaseUri.Scheme != Uri.UriSchemeHttps");
     expect(launcher).toContain("adminApiUri.Scheme != Uri.UriSchemeHttps");
     expect(launcher).toContain("adminApiUri.Host, supabaseUri.Host");
-    expect(workflow).toContain("https://bwdvmniywyyijjauipnh.supabase.co/functions/v1/lifemate-admin-api");
+    expect(workflow).toContain(
+      "{0}/functions/v1/lifemate-admin-api",
+    );
   });
 
   it("documents the unsigned test-build boundary", () => {
