@@ -1,0 +1,26 @@
+name: Feature request
+description: Suggest an improvement to the Command Center source or contributor workflow
+title: "[Feature]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal or health data, production screenshots, private roadmaps, credentials or sensitive operational details. Proposals do not grant operational access.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or opportunity
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Suggested change
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Expected benefit and possible trade-offs
+    validations:
+      required: false

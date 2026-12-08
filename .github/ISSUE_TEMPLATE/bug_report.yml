@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a reproducible Command Center source or local-development issue
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Public issue: do not include user names, account IDs, health information, credentials, private API URLs, production data or screenshots of real admin sessions. Use synthetic examples only. Report vulnerabilities through SECURITY.md.
+  - type: input
+    id: route
+    attributes:
+      label: Route or component
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Safe reproduction steps
+      description: Use an isolated environment and synthetic data.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Expected and observed behavior
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, Node and relevant command
+      description: Remove secrets, tokens and identifying account details.
+    validations:
+      required: false
