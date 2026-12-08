@@ -139,6 +139,7 @@ jobs:
           tar -czf "release/LifeMate-Command-Center-Web-${{ needs.prepare.outputs.version }}.tar.gz" .next public package.json package-lock.json
           (cd release && sha256sum * > SHA256SUMS.txt)
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ github.event.repository.private == true }}
         with:
           name: admin-web-release
           path: release
@@ -173,15 +174,18 @@ jobs:
           $hash=(Get-FileHash -Algorithm SHA256 "dist/LifeMate-Command-Center-${{ needs.prepare.outputs.version }}-Windows-x64.zip").Hash.ToLowerInvariant()
           "$hash  LifeMate-Command-Center-${{ needs.prepare.outputs.version }}-Windows-x64.zip" | Set-Content "dist/SHA256SUMS.txt" -Encoding ascii
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ github.event.repository.private == true }}
         with:
           name: admin-windows-release
           path: dist/*.zip
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ github.event.repository.private == true }}
         with:
           name: admin-windows-checksums
           path: dist/SHA256SUMS.txt
 
   publish:
+    if: ${{ github.event.repository.private == true }}
     needs: [prepare, web, windows]
     runs-on: ubuntu-24.04
     steps:
