@@ -34,6 +34,7 @@ env:
 
 jobs:
   build-windows-portable:
+    if: ${{ github.event_name != 'workflow_dispatch' || github.event.repository.private == true }}
     runs-on: windows-latest
     timeout-minutes: 25
     steps:
@@ -122,6 +123,7 @@ jobs:
           "$hash  LifeMate-Command-Center-Windows-x64.zip" | Set-Content "dist/LifeMate-Command-Center-Windows-x64.sha256" -Encoding ascii
 
       - name: Upload Windows artifact
+        if: ${{ github.event.repository.private == true }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: LifeMate-Command-Center-Windows-x64
