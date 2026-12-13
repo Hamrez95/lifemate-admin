@@ -17,31 +17,9 @@ Last verified: 2026-08-19 (Asia/Tehran)
 - Exact PR #114 head `46735efe214980f2eefbce3a3f34e8dcbc5fe057` passed `admin-web-ci`, `admin-qa` and `admin-preview-staging`.
 - Open Admin PR #108 is the first batch of #106 Monetization Control Plane and remains intentionally unmerged until it is refreshed on current `main` and its already-merged Core dependency is re-verified live.
 
-## Live Supabase anchor
+## Deployment and service state
 
-Connected LifeMate project is `ACTIVE_HEALTHY` and now contains the real Admin control plane.
-
-Verified live:
-
-- `admin` schema exists with RLS enabled on Admin tables.
-- `lifemate-admin-api` is ACTIVE with JWT verification enabled.
-- `lifemate-admin-auth` is ACTIVE and implements the dedicated workforce auth boundary.
-- Founder workforce profile exists with stored username `hamrez`, member status `Active`, and active role `founder`.
-- Founder activation record still reports `consumed=false`; do not claim one-time activation completion until live evidence changes.
-- Supabase security advisor still reports Leaked Password Protection disabled. Password auth must not be treated as production-hardened until owner activation issue #115/#116 is completed with real evidence.
-
-The deployed `lifemate-admin-api` release points to Core commit `846be65bdd50aa0d8fd0d03164fbff84fbd25d45`, which is ahead of and contains the merged Admin commerce dependency from LifeMate PR #370.
-
-## Live Vercel anchor
-
-- Team project `lifemate-admin` now exists on Vercel.
-- Recent PR #114 preview deployments are `READY`; the previous build-rate-limit condition is no longer blocking preview builds.
-- A production deployment of current `main` still requires fresh evidence. Do not claim production readiness from a preview deployment.
-- GitHub still records the Vercel status on merge `2755d833...` as failed because that merge itself was not deployed while the rate limit was active.
-
-## Live Trello anchor
-
-Trello `🎯 Command Center` remains portfolio/focus tracking only. Its Command Center cards are stale relative to current GitHub/Supabase state and must be synchronized after the next verified merge/deployment checkpoint.
+This snapshot does not identify a live project or account. Use the [isolated development setup](../../README.md#run-with-your-own-backend) to reproduce behavior with synthetic data. Treat each connected service's current state as unverified unless independently checked in the authorized environment.
 
 ## Completed product foundation
 

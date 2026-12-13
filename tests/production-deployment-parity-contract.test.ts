@@ -56,6 +56,8 @@ describe("production deployment parity", () => {
     expect(implementation).toContain("/commits/main");
     expect(implementation).toContain("/compare/");
     expect(implementation).not.toContain("NEXT_PUBLIC_VERCEL_TOKEN");
+    expect(implementation).not.toContain("DEFAULT_REPOSITORY");
+    expect(implementation).toContain("if (!repository) return null;");
   });
 
   it("never presents a Preview deployment as Production", () => {
@@ -70,6 +72,7 @@ describe("production deployment parity", () => {
     expect(workflow).toContain('--meta "releaseSourceSha=$SOURCE_SHA"');
     expect(workflow).toContain('--env "LIFEMATE_ADMIN_DEPLOYED_AT_UTC=$deployed_at"');
     expect(workflow).toContain("LIFEMATE_ADMIN_ROLLBACK_REFERENCE");
+    expect(workflow).toContain('--env "LIFEMATE_ADMIN_REPOSITORY=$GITHUB_REPOSITORY"');
     expect(workflow).toContain('test "$actual_target" = "production"');
     expect(workflow).toContain('test "$actual_sha" = "$SOURCE_SHA"');
     expect(workflow).not.toMatch(/uses:\s+actions\/[^@]+@v\d+/u);
