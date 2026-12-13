@@ -10,14 +10,11 @@ import {
 type GithubCommitResponse = { sha?: unknown };
 type GithubCompareResponse = { status?: unknown };
 
-const DEFAULT_REPOSITORY = "Hamrez95/lifemate-admin";
 const GITHUB_CACHE_SECONDS = 300;
 
-function repositoryName(): string {
+function repositoryName(): string | null {
   const configured = process.env.LIFEMATE_ADMIN_REPOSITORY?.trim();
-  return configured && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(configured)
-    ? configured
-    : DEFAULT_REPOSITORY;
+  return configured && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(configured) ? configured : null;
 }
 
 function githubHeaders(): HeadersInit {
@@ -32,8 +29,11 @@ function githubHeaders(): HeadersInit {
 }
 
 async function githubJson<T>(path: string): Promise<T | null> {
+  const repository = repositoryName();
+  if (!repository) return null;
+
   try {
-    const response = await fetch(`https://api.github.com/repos/${repositoryName()}${path}`, {
+    const response = await fetch(`https://api.github.com/repos/${repository}${path}`, {
       headers: githubHeaders(),
       next: { revalidate: GITHUB_CACHE_SECONDS },
       signal: AbortSignal.timeout(5_000),

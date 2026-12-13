@@ -26,4 +26,4 @@ General admin roles must not receive raw health records by default. Future eleva
 
 ## Reporting a security issue
 
-Do not open a public issue containing exploit details, credentials, PII, or health information. Use the repository owner's private security contact/process.
+Do not open a public issue containing exploit details, credentials, PII, or health information. Use **Security → Report a vulnerability** if available. Otherwise, request a private reporting channel in the upstream [collaboration issue](https://github.com/Hamrez95/LifeMate/issues/1260) without disclosing any sensitive details.

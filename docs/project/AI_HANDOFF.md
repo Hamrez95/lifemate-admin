@@ -4,6 +4,10 @@ Use this file when a new AI model, engineer or reviewer enters the project.
 
 This is a navigation guide, not a live status source. The dated milestone and execution details below are a historical snapshot and may be stale. Before acting, verify current `main`, issues, pull requests, CI and connected service state. Never copy a status claim from this document into a public description without fresh evidence.
 
+## Start without external access
+
+Use [local review](../../README.md#local-review-without-accounts-or-sms) for the mock browser suite. Use [your own backend](../../README.md#run-with-your-own-backend) only when testing real Auth/Edge behavior. Do not query or deploy to a shared Supabase project, send real SMS, or request production access as a setup step. Use a short-lived fork branch and open an upstream PR with commands and results; state which checks were synthetic versus live.
+
 ## Read first
 
 1. `AGENTS.md`
@@ -15,7 +19,7 @@ This is a navigation guide, not a live status source. The dated milestone and ex
 7. Master Issue #49 and the Issue currently being implemented
 8. Relevant Core files in `Hamrez95/LifeMate` whenever Admin API contracts/read models/migrations/permissions change. The Core repo's [`AI_HANDOFF.md`](https://github.com/Hamrez95/LifeMate/blob/main/AI_HANDOFF.md) is its agent entry point.
 
-Do not infer production state from merged code. Re-verify live Supabase before deployment or schema claims.
+Do not infer production state from merged code or fixtures. A live deployment is a separate, explicitly authorized operation, not a contributor verification step.
 
 ## Architecture boundary
 

@@ -111,7 +111,7 @@ jobs:
             --meta "releaseVersion=$RELEASE_VERSION"
             --env "LIFEMATE_ADMIN_RELEASE_SHA=$SOURCE_SHA"
             --env "LIFEMATE_ADMIN_DEPLOYED_AT_UTC=$deployed_at"
-            --env "LIFEMATE_ADMIN_REPOSITORY=Hamrez95/lifemate-admin"
+            --env "LIFEMATE_ADMIN_REPOSITORY=$GITHUB_REPOSITORY"
           )
           if [ -n "$previous_production" ]; then
             deploy_args+=(--env "LIFEMATE_ADMIN_ROLLBACK_REFERENCE=$previous_production")
