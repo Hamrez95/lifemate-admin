@@ -1,26 +1,8 @@
-# LifeMate Command Center — Design Reference Index
+# LifeMate Command Center: design reference index
 
-Source package: `LifeMate-Command-Center-Design-v1.zip` supplied by the Founder on 2026-08-13.
+This catalogue records the original Persian/RTL design brief from August 2026. The original source mockups are not part of this checkout. Refer to the current source for layout behavior, and use only synthetic data when documenting or testing screens.
 
-The source package contains 28 high-fidelity Persian/RTL screens. Mockups define visual hierarchy, layout and interaction patterns. They are **not** a canonical source for numeric production data or OCR-derived copy.
-
-Task-focused copies committed under `docs/mockups/tasks/` are intentionally optimized for GitHub Issue review.
-
-## Core references
-
-| Reference | Repository file | Primary Issues |
-|---|---|---|
-| Founder Command Center | `docs/mockups/tasks/01-founder-command-center.jpg` | ADM-HOME-001 |
-| AI Executive Brief | `docs/mockups/tasks/02-ai-executive-brief.jpg` | ADM-AI-001, ADM-PLAT-003 |
-| User 360 / privacy | `docs/mockups/tasks/03-user-360.jpg` | ADM-USR-002, ADM-USR-004 |
-| Secure Temporary Access | `docs/mockups/tasks/04-secure-temporary-access.jpg` | ADM-SEC-005, ADM-USR-005 |
-| User Directory | `docs/mockups/tasks/05-user-directory.jpg` | ADM-USR-001, ADM-PLAT-001, ADM-PLAT-002 |
-| Support Queue | `docs/mockups/tasks/07-support-queue.jpg` | ADM-SUP-001 |
-| Ticket Detail | `docs/mockups/tasks/08-ticket-detail.jpg` | ADM-SUP-002 |
-| Roles & Permissions | `docs/mockups/tasks/19-roles-permissions.jpg` | ADM-SEC-001, ADM-SEC-002, ADM-SEC-004 |
-| Audit Log | `docs/mockups/tasks/20-audit-log.jpg` | ADM-SEC-003 |
-| Relationships & Consent | `docs/mockups/tasks/22-relationships-consent.jpg` | ADM-REL-001, ADM-REL-002 |
-| Interface States | `docs/mockups/tasks/28-interface-states.jpg` | ADM-PLAT-001, ADM-QA-001 |
+For work on the current design, start with the [UI building guide](BUILDING_ADMIN_UI.md), the [UX v2 reference](UX_V2_DESIGN_REFERENCE.md) and the [QA gate](../qa/COMMAND_CENTER_QA_GATE.md). Existing [design assets](../../public/design-assets/README.md) are catalogued separately; [Playwright](../../e2e) contains synthetic visual baselines. Screens from the historical brief are design intent, not evidence that every workflow is implemented or live.
 
 ## Full source screen catalogue
 

@@ -1,52 +1,22 @@
-# LifeMate Command Center — Current State
+# Command Center: source status and verification
 
-Last verified: 2026-08-19 (Asia/Tehran)
+This is a guide to evidence, not a release ledger or a report on a live installation. See the [README](../../README.md) for a current source map and local setup.
 
-## Scope and source of truth
+## Where to look
 
-- Admin implementation scope: `Hamrez95/lifemate-admin` only.
-- Core (`Hamrez95/LifeMate`) is inspected only for required Admin API/database dependencies.
-- GitHub live state, connected Supabase, Vercel and Trello evidence override stale snapshots.
-- Master roadmap remains `Hamrez95/lifemate-admin#49`.
-- Merge does not imply production rollout.
+- [Open Admin issues](https://github.com/Hamrez95/lifemate-admin/issues?q=is%3Aissue+is%3Aopen): current public work and unresolved gates. The [master roadmap issue](https://github.com/Hamrez95/lifemate-admin/issues/49) provides product context; dated milestones are historical, not assignments.
+- [Admin workflow runs](https://github.com/Hamrez95/lifemate-admin/actions): check the exact revision and workflow outcome. The [CI definition](../../.github/workflows/ci.yml) and [QA definition](../../.github/workflows/qa.yml) specify what they exercise.
+- [Data-source parity map](../architecture/ADMIN_DATA_SOURCE_PARITY.md): route and adapter ownership, contracts and intentional unavailable states. Verify the current route/parser before quoting a dated note.
+- [Core source](https://github.com/Hamrez95/LifeMate): the Admin API, workforce auth Edge function and canonical database migrations. Changes in this repository do not deploy those services.
+- [Delivery runbooks](../operations/README.md): deployment and recovery safeguards, not proof a production step occurred.
 
-## Live GitHub anchor
+## Report verification precisely
 
-- Admin `main`: `2755d833d821b3f872cc5d86ffac415b084dc2ea` (PR #114).
-- PR #114 added username/password workforce auth through the dedicated server boundary, pending employee signup, Founder first-run activation support, profile/password change, responsive profile navigation and updated browser QA.
-- Exact PR #114 head `46735efe214980f2eefbce3a3f34e8dcbc5fe057` passed `admin-web-ci`, `admin-qa` and `admin-preview-staging`.
-- Open Admin PR #108 is the first batch of #106 Monetization Control Plane and remains intentionally unmerged until it is refreshed on current `main` and its already-merged Core dependency is re-verified live.
+| Evidence | What it establishes | What it does not establish |
+| --- | --- | --- |
+| Type checks, unit tests and loopback build | The tested revision builds and passes the checked contracts. | That users can sign in or a provider is configured. |
+| Synthetic browser QA | The fixture-backed interaction, permission-denial, visual/accessibility or auth path works as tested. | That actual staff roles, real MFA/SMS or production data behave the same way. |
+| An isolated integration test | The tested behavior works against the contributor's compatible Core/Supabase setup. | That a shared or production deployment matches it. |
+| A separately verified deployment | The exact deployed revision and observed behavior, where authorized. | Readiness of untested environments, providers, workflows or clinical use. |
 
-## Deployment and service state
-
-This snapshot does not identify a live project or account. Use the [isolated development setup](../../README.md#run-with-your-own-backend) to reproduce behavior with synthetic data. Treat each connected service's current state as unverified unless independently checked in the authorized environment.
-
-## Completed product foundation
-
-The master roadmap records the following functional streams as source-complete: shared data table, global search, notifications, browser/security QA, executive overview, performance guardrails, Windows PWA/portable build, user directory/360/actions, analytics/cohorts, relationships/consent/grants, support, commerce reads/actions, marketing/content/calendar, finance workspaces, operations status, RBAC matrix, role detail/admin membership, and read-only AI insights.
-
-Security boundaries remain unchanged:
-
-1. Browser code never receives `service_role`, database passwords, provider secrets or direct privileged DB access.
-2. Auth success alone grants zero Command Center authorization; Admin membership/RBAC is server-side and default-deny.
-3. Sensitive Admin APIs remain permission-enforced and AAL2-gated unless a narrowly documented temporary Founder bootstrap compatibility path is explicitly in force.
-4. Health and Women Health remain unavailable to ordinary roles; break-glass is not implemented yet.
-5. Missing production facts stay explicit unavailable/not-instrumented and are never fabricated.
-6. Authenticated Admin pages and API responses remain non-cacheable.
-
-## Current execution order
-
-1. Restore a real Vercel deployment path for current `main`, smoke the login/auth boundary, and record deployment evidence.
-2. Refresh Admin PR #108 on current `main`; dependency LifeMate PR #370 is already merged and present in the deployed Admin API release. Re-run all Admin CI/QA before merge.
-3. Continue #106 in small dependency-safe batches only where canonical server contracts already exist.
-4. Continue #113/#111/#44 only through audited server-side workforce contracts. Do not bypass MFA, membership, role or audit boundaries.
-5. Keep #115/#116 as owner/manual production-auth hardening work; no fake completion for Google provider, MFA recovery, leaked-password protection or production origin/domain setup.
-6. Finish #43 only when canonical server date filtering and stable cursor pagination exist.
-7. #45, #10 and #25 remain gated by their security/production prerequisites.
-
-## Delivery rules
-
-- Fresh short-lived branch and PR for each implementation batch.
-- Format/lint/strict TypeScript/unit/integration/build/browser/a11y/security gates must pass on the exact head before merge.
-- Review the diff independently from implementation before merge.
-- Production mutation/deployment gates remain explicit; source completion alone is not rollout evidence.
+The historical [roadmap](ROADMAP.md) and [backlog](COMMAND_CENTER_BACKLOG.md) help explain older design decisions. Use issue state and verified source as planning inputs; do not treat archived action items or old live-environment snapshots as current instructions.

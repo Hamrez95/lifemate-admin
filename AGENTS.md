@@ -1,5 +1,9 @@
 # LifeMate Command Center Engineering Rules
 
+## Start here
+
+Read the [README](README.md) for the code map and account-free checks. Use the [agent handoff](docs/project/AI_HANDOFF.md) for verification scope and the [open issues](https://github.com/Hamrez95/lifemate-admin/issues?q=is%3Aissue+is%3Aopen) for current work. Archived roadmap notes are not instructions. Work from a short-lived fork branch; do not request or use production accounts for development.
+
 ## Scope
 
 This repository contains the internal LifeMate Command Center web client. Canonical production business-schema migrations and the separate Admin API live in `Hamrez95/LifeMate`:
@@ -52,13 +56,15 @@ Before opening or updating a PR run:
 ```bash
 npm run format:check
 npm run security:check
+npm run architecture:check
+npm run delivery:check
+npm run workflow:check
 npm run lint
 npm run typecheck
 npm test
-npm run build
 ```
 
-Use focused branches and reviewable pull requests. Do not force-push `main`. Do not deploy a change whose required CI is red.
+Run the [loopback build](README.md#local-review-without-accounts-or-sms) and synthetic browser QA as applicable. Report skipped checks and their reasons. Use focused branches and reviewable pull requests. Do not force-push `main`. Do not deploy a change whose required CI is red.
 
 ## Graphify — mandatory codebase navigation
 

@@ -1,6 +1,6 @@
 # LifeMate Command Center QA Gate
 
-`ADM-QA-001` turns the established Command Center security/UI contracts into merge-blocking automated checks. The QA harness is intentionally local and deterministic: it must never depend on production accounts, production Supabase, real OTP/TOTP secrets, PII or PHI.
+`ADM-QA-001` covers the established Command Center security/UI contracts with automated review checks. The QA harness is intentionally local and deterministic: it must never depend on production accounts, production Supabase, real OTP/TOTP secrets, PII or PHI.
 
 ## What the gate protects
 
@@ -22,7 +22,7 @@ The permanent `admin-qa` workflow covers representative browser and security pat
 
 ## Isolation model
 
-Browser E2E uses only `scripts/qa/mock-services.mjs` and `scripts/qa/start-e2e-server.mjs`.
+The [test launcher](../../scripts/qa/start-e2e-server.mjs) starts Next.js, [the Supabase Auth and Admin API mock](../../scripts/qa/mock-services.mjs) and [the workforce auth mock](../../scripts/qa/mock-workforce-auth.mjs) on loopback. It overrides the service endpoints used by the app so testing does not require connected accounts.
 
 The local mock service:
 
@@ -81,11 +81,12 @@ The permanent QA workflow uploads the Playwright HTML report and `test-results/p
 
 ## Local execution
 
-After dependencies and Chromium are installed:
+With Node.js 24, install the locked npm dependencies and the Chromium build for the locked Playwright version:
 
 ```bash
-npm run test:security-denial
-npm run test:e2e
+npm ci
+npx playwright install chromium
+npm run test:qa
 ```
 
 Playwright automatically starts the local mock services and Next.js test server. No `.env` production configuration is required.
