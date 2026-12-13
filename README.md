@@ -1,10 +1,18 @@
 # LifeMate Command Center
 
-LifeMate Command Center is the staff-facing workspace for the [LifeMate ecosystem](https://github.com/Hamrez95/LifeMate). It puts support, account operations, commerce, analytics and security workflows in one place. Staff can work from permission-scoped views without treating access to the console as access to a person's health data.
+When someone needs help updating an account or resolving a support issue, staff need the right tools without browsing that person’s health history. Command Center brings those tools together for the [LifeMate ecosystem](https://github.com/Hamrez95/LifeMate), with separate permissions for account, support, commerce and security tasks.
 
 **Status:** Public source for technical review and contribution. The product is paused. There is no public staff account or verified production demo. A route, passing test or build artifact is not evidence that a connected service has been configured or rolled out.
 
-[Run it locally](#local-review-without-accounts-or-sms) · [Code map](#code-map) · [Contribute](#contribute) · [Agent handoff](docs/project/AI_HANDOFF.md)
+[🖼 Interface preview](#interface-preview) · [🛠 Run it locally](#local-review-without-accounts-or-sms) · [🧭 Code map](#code-map) · [Agent handoff](docs/project/AI_HANDOFF.md)
+
+## Interface preview
+
+![Command Center design artwork: green and blue paths on the LifeMate landscape](public/design-assets/ecosystem-paths-v1.webp)
+
+![Command Center RTL operations view: sidebar, operations workspace and a clear server-authorized status](e2e/mfa-workspace.spec.ts-snapshots/authorized-operations-workspace-desktop-chromium-linux.png)
+
+_A saved browser QA snapshot of the Persian operations layout using synthetic staff access. The central panel is a placeholder for an unfinished workflow; it does not display live telemetry. [Mobile view](e2e/mfa-workspace.spec.ts-snapshots/authorized-operations-workspace-mobile-chromium-linux.png) · [Current browser test source](e2e/mfa-workspace.spec.ts)._
 
 ## What is in the source
 
