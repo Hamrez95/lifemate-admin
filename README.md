@@ -12,7 +12,7 @@ When someone needs help updating an account or resolving a support issue, staff 
 
 ![Command Center RTL operations view: sidebar, operations workspace and a clear server-authorized status](e2e/mfa-workspace.spec.ts-snapshots/authorized-operations-workspace-desktop-chromium-linux.png)
 
-*A saved browser QA snapshot of the Persian operations layout using synthetic staff access. The central panel is a placeholder for an unfinished workflow; it does not display live telemetry. [Mobile view](e2e/mfa-workspace.spec.ts-snapshots/authorized-operations-workspace-mobile-chromium-linux.png) · [Current browser test source](e2e/mfa-workspace.spec.ts).*
+_A saved browser QA snapshot of the Persian operations layout using synthetic staff access. The central panel is a placeholder for an unfinished workflow; it does not display live telemetry. [Mobile view](e2e/mfa-workspace.spec.ts-snapshots/authorized-operations-workspace-mobile-chromium-linux.png) · [Current browser test source](e2e/mfa-workspace.spec.ts)._
 
 ## What is in the source
 
